@@ -1,0 +1,340 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "apple-music-pro",
+  "title": "Apple Music Pro",
+  "description": "A supercharged Apple Music companion for power users — lightning-fast local search, queue control, and library management.",
+  "icon": "icon.png",
+  "author": "christianmagill",
+  "contributors": [],
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Media"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search-music",
+      "title": "Search Music Library",
+      "description": "Search your music library for songs, albums, and playlists.",
+      "mode": "view"
+    },
+    {
+      "name": "view-current-song",
+      "title": "View Current Song",
+      "description": "View details and lyrics for the currently playing song. Toggle the metadata sidebar from inside the view; the preference is remembered across uses.",
+      "mode": "view"
+    },
+    {
+      "name": "view-favorite-albums",
+      "title": "View Favorite Albums",
+      "description": "Browse your favorite albums.",
+      "mode": "view"
+    },
+    {
+      "name": "browse-artists",
+      "title": "Browse Artists",
+      "description": "Browse your music library by artist, then drill into albums and tracks.",
+      "mode": "view"
+    },
+    {
+      "name": "manage-relationships",
+      "title": "Manage Relationships",
+      "description": "Dashboard for artist aliases, member rosters, and group affiliations.",
+      "mode": "view"
+    },
+    {
+      "name": "view-playlists",
+      "title": "View Playlists",
+      "description": "Browse playlists organized by folder.",
+      "mode": "view"
+    },
+    {
+      "name": "view-queue",
+      "title": "View Queue",
+      "description": "View and manage the current playback queue. Requires Home Sharing enabled in Music.app.",
+      "mode": "view"
+    },
+    {
+      "name": "view-recently-added",
+      "title": "View Recently Added",
+      "description": "Browse songs added to your library, newest first. Filter by 7/30/90 days or all time.",
+      "mode": "view"
+    },
+    {
+      "name": "find-duplicates",
+      "title": "Find Duplicates",
+      "description": "Surface multi-version albums in your library and consolidate them — remove duplicate editions while preserving playlist positions, ratings, and favorites.",
+      "mode": "view"
+    },
+    {
+      "name": "find-song-by-lyrics",
+      "title": "Find Song by Lyrics",
+      "description": "Identify a song from a remembered lyric phrase. Uses Genius search (typo-tolerant; requires a Genius API token). Cross-checks results against your local library so you can play the matched track if you own it.",
+      "mode": "view"
+    },
+    {
+      "name": "toggle-play-pause",
+      "title": "Toggle Play/Pause",
+      "description": "Play or pause the current track.",
+      "mode": "no-view"
+    },
+    {
+      "name": "next-track",
+      "title": "Next Track",
+      "description": "Skip to the next track.",
+      "mode": "no-view"
+    },
+    {
+      "name": "previous-track",
+      "title": "Previous Track",
+      "description": "Go back to the previous track.",
+      "mode": "no-view"
+    },
+    {
+      "name": "rewind-15s",
+      "title": "Rewind 15 Seconds",
+      "description": "Rewind the current track by 15 seconds.",
+      "mode": "no-view",
+      "disabledByDefault": true
+    },
+    {
+      "name": "fast-forward-15s",
+      "title": "Fast Forward 15 Seconds",
+      "description": "Fast forward the current track by 15 seconds.",
+      "mode": "no-view",
+      "disabledByDefault": true
+    },
+    {
+      "name": "background-library-sync",
+      "title": "Background Library Sync",
+      "description": "Automatically keeps your local music cache in sync with Music.app. Changes to your library are reflected in Raycast instantly.",
+      "mode": "no-view",
+      "interval": "10s"
+    },
+    {
+      "name": "set-play-mode",
+      "title": "Set Play Mode",
+      "description": "Change the default action for search results (Play, Play Next, or Play Later).",
+      "mode": "view"
+    },
+    {
+      "name": "rebuild-cache",
+      "title": "Rebuild Music Cache",
+      "description": "Rebuild the local music library cache from scratch.",
+      "mode": "no-view"
+    },
+    {
+      "name": "rebuild-artwork",
+      "title": "Rebuild Artwork",
+      "description": "Re-extract album artwork for every album in your library. Slow — can take several minutes on large libraries. Background cache syncs are paused while this runs.",
+      "mode": "no-view",
+      "disabledByDefault": true
+    },
+    {
+      "name": "menu-bar-player",
+      "title": "Menu Bar Player",
+      "description": "Show the currently playing track in the menu bar",
+      "mode": "menu-bar",
+      "interval": "10s",
+      "preferences": [
+        {
+          "name": "showArtist",
+          "type": "checkbox",
+          "title": "Show Artist Name",
+          "label": "Show Artist Name",
+          "description": "Include the artist name alongside the song title in the menu bar.",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "maxTitleLength",
+          "type": "dropdown",
+          "title": "Max Title Length (Built-in Display)",
+          "description": "Maximum characters in the menu bar title on a built-in display.",
+          "default": "30",
+          "required": false,
+          "data": [
+            {
+              "title": "20",
+              "value": "20"
+            },
+            {
+              "title": "30",
+              "value": "30"
+            },
+            {
+              "title": "40",
+              "value": "40"
+            },
+            {
+              "title": "50",
+              "value": "50"
+            },
+            {
+              "title": "60",
+              "value": "60"
+            }
+          ]
+        },
+        {
+          "name": "maxTitleLengthExternal",
+          "type": "dropdown",
+          "title": "Max Title Length (External Display)",
+          "description": "Maximum characters in the menu bar title on an external monitor.",
+          "default": "50",
+          "required": false,
+          "data": [
+            {
+              "title": "20",
+              "value": "20"
+            },
+            {
+              "title": "30",
+              "value": "30"
+            },
+            {
+              "title": "40",
+              "value": "40"
+            },
+            {
+              "title": "50",
+              "value": "50"
+            },
+            {
+              "title": "60",
+              "value": "60"
+            },
+            {
+              "title": "80",
+              "value": "80"
+            },
+            {
+              "title": "100",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "name": "hideWhenIdle",
+          "type": "checkbox",
+          "title": "Hide When Idle",
+          "label": "Hide When Idle",
+          "description": "Hide the menu bar icon when no track is playing.",
+          "default": false,
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "displayAlbumArtwork",
+      "type": "checkbox",
+      "required": false,
+      "title": "Display Album Artwork",
+      "label": "Display Album Artwork",
+      "description": "Extract and display album covers locally (~45 MB per 1,000 albums). Initial processing takes ~2.5 seconds per 1,000 albums.",
+      "default": true
+    },
+    {
+      "name": "useSearchHistory",
+      "type": "checkbox",
+      "required": false,
+      "title": "Learn From Search History",
+      "label": "Learn From Search History",
+      "description": "Remembers which items you select for specific searches and automatically boosts them to the top of the list next time.",
+      "default": true
+    },
+    {
+      "name": "includeExtendedSongs",
+      "type": "checkbox",
+      "required": false,
+      "title": "Include Extended Library",
+      "label": "Include Extended Library",
+      "description": "Allow playlist-only songs to appear alongside your main library in global search results and Recently Added. Use the --library or --extended filters to override this per query.",
+      "default": false
+    },
+    {
+      "name": "playAlbumsInOrder",
+      "type": "checkbox",
+      "required": false,
+      "title": "Play Album Tracks In Order",
+      "label": "Play Album Tracks In Order",
+      "description": "Automatically disables shuffle when you play an album so you hear the tracks in their original sequence.",
+      "default": true
+    },
+    {
+      "name": "autoShufflePlaylists",
+      "type": "checkbox",
+      "required": false,
+      "title": "Auto-Shuffle Playlists",
+      "label": "Auto-Shuffle Playlists",
+      "description": "Automatically enables shuffle when you play a playlist so you get a fresh mix every time.",
+      "default": true
+    },
+    {
+      "name": "protectQueue",
+      "type": "checkbox",
+      "required": false,
+      "title": "Warn Before Clearing Queue",
+      "label": "Warn Before Clearing Queue",
+      "description": "Requires DACP support through Home Sharing. Shows a confirmation dialog if playing a new item will overwrite any upcoming tracks.",
+      "default": true
+    },
+    {
+      "name": "geniusToken",
+      "type": "password",
+      "required": false,
+      "title": "Genius Client Access Token",
+      "description": "Unlocks the 'Find Song by Lyrics' command. Get a free token from https://genius.com/api-clients by creating an app and copying the 'Client Access Token'.",
+      "placeholder": "Client Access Token"
+    },
+    {
+      "name": "discogsToken",
+      "type": "password",
+      "required": false,
+      "title": "Discogs Personal Access Token",
+      "description": "Enables high-quality artist artwork. Get a free token at https://www.discogs.com/settings/developers. If left blank, the extension will fall back to using album covers.",
+      "placeholder": "Personal Access Token"
+    },
+    {
+      "name": "debugMode",
+      "type": "checkbox",
+      "required": false,
+      "title": "Enable Debug Actions & Logging",
+      "label": "Enable Debug Actions & Logging",
+      "description": "Show debug actions and turn on logging.",
+      "default": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.24",
+    "@raycast/utils": "^2.2.7"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "npm run test:ts && npm run test:swift",
+    "test:ts": "vitest run",
+    "test:swift": "cd swift && swift test",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "node scripts/guard-publish.js && npx @raycast/api@latest publish"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "fsevents@2.3.3": true
+  }
+}
