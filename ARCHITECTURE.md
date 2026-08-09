@@ -18,6 +18,7 @@ apple-music-pro/
 │       ├── SQLiteHelpers.swift           # DB open/exec/bind/column helpers + run() single-statement write wrapper
 │       ├── Artwork.swift                 # Embedded album-art decode + downscale via ImageIO (no AppKit)
 │       ├── FetchLibrary.swift            # Sync entry point: orchestrates full pull / delta apply into library.db + migrations
+│       ├── DecodeDefaults.swift          # Null-tolerant Codable wrappers for JXA/AppleScript payloads (ghost tracks report missing values)
 │       ├── FullPullIngest.swift          # Full-resync/rebuild path — ingests the batched JXA library pull
 │       ├── DeltaApply.swift              # Self-hydrating delta writer — the targeted alternative to a full resync
 │       ├── DatabaseOperations.swift      # ALL @raycast DB writers + user-curated table DDL/migrations; canonical_artists read-model

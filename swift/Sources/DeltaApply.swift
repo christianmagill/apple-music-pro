@@ -81,23 +81,24 @@ private struct PlaylistUpsert: Codable {
 /// join/create decision. Dates are ISO8601 "Z" strings, already
 /// DST-corrected by the gate.
 private struct AddedTrack: Codable {
-    let id: String
-    let title: String
-    let artist: String
-    let album: String
-    let albumArtist: String
-    let trackNumber: Int
-    let discNumber: Int
-    let duration: Double
-    let rating: Int
-    let isLoved: Int
-    let albumFavorited: Int
-    let playCount: Int
+    @NullDefaulted var id: String
+    @NullDefaulted var title: String
+    @NullDefaulted var artist: String
+    @NullDefaulted var album: String
+    @NullDefaulted var albumArtist: String
+    @NullDefaulted var trackNumber: Int
+    @NullDefaulted var discNumber: Int
+    // nil-preserving: songs.duration is nullable all the way to the DB.
+    var duration: Double?
+    @NullDefaulted var rating: Int
+    @NullDefaulted var isLoved: Int
+    @NullDefaulted var albumFavorited: Int
+    @NullDefaulted var playCount: Int
     let lastPlayedDate: String?
     let dateAdded: String?
     let modifiedDate: String?
     let releaseDate: String?
-    let reportedTrackCount: Int
+    @NullDefaulted var reportedTrackCount: Int
 }
 
 /// Album identity (schema v21): albums are keyed by their normalized
@@ -335,6 +336,9 @@ private func stepRequiringOneChange(_ db: OpaquePointer, _ stmt: OpaquePointer, 
             defer { sqlite3_finalize(extInsert) }
 
             for t in extendedAdds {
+                // Null-patched ghost rows decode with an empty id — skip
+                // rather than upsert an unidentifiable track.
+                guard !t.id.isEmpty else { continue }
                 bindText(extExists, 1, t.id)
                 let exists = sqlite3_step(extExists) == SQLITE_ROW
                 sqlite3_reset(extExists)
@@ -361,7 +365,7 @@ private func stepRequiringOneChange(_ db: OpaquePointer, _ stmt: OpaquePointer, 
                 bindText(extInsert, 5, albumId)
                 bindInt(extInsert, 6, t.trackNumber)
                 bindInt(extInsert, 7, t.discNumber)
-                bindDouble(extInsert, 8, t.duration)
+                if let d = t.duration { bindDouble(extInsert, 8, d) } else { sqlite3_bind_null(extInsert, 8) }
                 bindInt(extInsert, 9, t.rating)
                 bindInt(extInsert, 10, t.isLoved)
                 bindInt(extInsert, 11, t.playCount)
@@ -597,6 +601,7 @@ private func stepRequiringOneChange(_ db: OpaquePointer, _ stmt: OpaquePointer, 
                 }
 
                 for t in tracks {
+                    guard !t.id.isEmpty else { continue }
                     bindText(songExists, 1, t.id)
                     var exists = false
                     var oldAlbumId = ""
@@ -623,7 +628,7 @@ private func stepRequiringOneChange(_ db: OpaquePointer, _ stmt: OpaquePointer, 
                         bindText(songUpdate, 4, albumId)
                         bindInt(songUpdate, 5, t.trackNumber)
                         bindInt(songUpdate, 6, t.discNumber)
-                        bindDouble(songUpdate, 7, t.duration)
+                        if let d = t.duration { bindDouble(songUpdate, 7, d) } else { sqlite3_bind_null(songUpdate, 7) }
                         bindInt(songUpdate, 8, t.rating)
                         bindInt(songUpdate, 9, t.isLoved)
                         bindInt(songUpdate, 10, t.playCount)
@@ -641,7 +646,7 @@ private func stepRequiringOneChange(_ db: OpaquePointer, _ stmt: OpaquePointer, 
                         bindText(songInsert, 5, albumId)
                         bindInt(songInsert, 6, t.trackNumber)
                         bindInt(songInsert, 7, t.discNumber)
-                        bindDouble(songInsert, 8, t.duration)
+                        if let d = t.duration { bindDouble(songInsert, 8, d) } else { sqlite3_bind_null(songInsert, 8) }
                         bindInt(songInsert, 9, t.rating)
                         bindInt(songInsert, 10, t.isLoved)
                         bindInt(songInsert, 11, t.playCount)

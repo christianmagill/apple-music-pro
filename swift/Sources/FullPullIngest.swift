@@ -23,26 +23,27 @@ import SQLite3
 //     (fetchArtworkViaAppleScript) — normal reconciles need ~none.
 
 struct FullPullTracks: Codable {
-    let pids: [String]
-    let titles: [String]
-    let artists: [String]
-    let albums: [String]
+    @NullPatchedArray var pids: [String]
+    @NullPatchedArray var titles: [String]
+    @NullPatchedArray var artists: [String]
+    @NullPatchedArray var albums: [String]
     let albumArtists: [String?]
-    let trackNumbers: [Int]
-    let discNumbers: [Int]
-    let durations: [Double]
-    let ratings: [Int]
-    let ratingKinds: [String]
-    let favs: [Bool]
-    let albumFavs: [Bool]
-    let playCounts: [Int]
+    @NullPatchedArray var trackNumbers: [Int]
+    @NullPatchedArray var discNumbers: [Int]
+    // nil-preserving: songs.duration is nullable all the way to the DB.
+    let durations: [Double?]
+    @NullPatchedArray var ratings: [Int]
+    @NullPatchedArray var ratingKinds: [String]
+    @NullPatchedArray var favs: [Bool]
+    @NullPatchedArray var albumFavs: [Bool]
+    @NullPatchedArray var playCounts: [Int]
     let playDates: [Int?]
     let dateAddeds: [Int?]
     let modDates: [Int?]
     let releaseDates: [Int?]
-    let years: [Int]
-    let reportedCounts: [Int]
-    let mediaKinds: [String]
+    @NullPatchedArray var years: [Int]
+    @NullPatchedArray var reportedCounts: [Int]
+    @NullPatchedArray var mediaKinds: [String]
 }
 
 struct FullPullPlaylist: Codable {
@@ -54,20 +55,21 @@ struct FullPullPlaylist: Codable {
 }
 
 struct FullPullExtendedRow: Codable {
-    let title: String
-    let artist: String
-    let album: String
-    let albumArtist: String
-    let trackNumber: Int
-    let discNumber: Int
-    let duration: Double
-    let rating: Int
-    let isLoved: Int
-    let playCount: Int
+    @NullDefaulted var title: String
+    @NullDefaulted var artist: String
+    @NullDefaulted var album: String
+    @NullDefaulted var albumArtist: String
+    @NullDefaulted var trackNumber: Int
+    @NullDefaulted var discNumber: Int
+    // nil-preserving: songs.duration is nullable all the way to the DB.
+    let duration: Double?
+    @NullDefaulted var rating: Int
+    @NullDefaulted var isLoved: Int
+    @NullDefaulted var playCount: Int
     let playedDate: Int?
     let modifiedDate: Int?
     let releaseDate: Int?
-    let year: Int
+    @NullDefaulted var year: Int
 }
 
 struct FullPullSnapshot: Codable {
@@ -172,6 +174,9 @@ func readLibraryFromSnapshot(_ snap: FullPullSnapshot, dbPath: String, timer: Ph
 
     for i in 0..<n {
         guard t.mediaKinds[i] == "song" else { continue }
+        // A pid-less row is unidentifiable — skip it rather than keying
+        // albums/songs on an empty id (null-patched from a ghost track).
+        guard !t.pids[i].isEmpty else { continue }
         let albumTitle = t.albums[i]
         guard albumTitle != "Voice Memos" else { continue }
         let artistName = t.artists[i]
@@ -225,7 +230,7 @@ func readLibraryFromSnapshot(_ snap: FullPullSnapshot, dbPath: String, timer: Ph
             id: t.pids[i], title: t.titles[i], artist: artistName, album: albumTitle,
             albumId: groupKey, // placeholder → remapped post-merge
             trackNumber: t.trackNumbers[i], discNumber: disc,
-            duration: roundMs(t.durations[i]),
+            duration: t.durations[i].map(roundMs),
             rating: t.ratingKinds[i] == "computed" ? 0 : t.ratings[i],
             isLoved: t.favs[i],
             playCount: t.playCounts[i], lastPlayedDate: playedStr,
@@ -321,7 +326,7 @@ func readLibraryFromSnapshot(_ snap: FullPullSnapshot, dbPath: String, timer: Ph
         songs.append(SongData(
             id: pid, title: e.title, artist: e.artist, album: e.album,
             albumId: albumId, trackNumber: e.trackNumber, discNumber: e.discNumber,
-            duration: roundMs(e.duration), rating: e.rating, isLoved: e.isLoved == 1,
+            duration: e.duration.map(roundMs), rating: e.rating, isLoved: e.isLoved == 1,
             playCount: e.playCount, lastPlayedDate: isoFromEpoch(e.playedDate, fmt),
             dateAdded: modStr, modifiedDate: modStr,
             releaseDate: releaseStr, inLibrary: false
